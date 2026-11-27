@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f0">
+  <meta name="description" content="Тёплая интерактивная открытка для мамы от Марины">
+  <title>Спасибо, мам — открытка от Марины</title>
+  <link rel="preload" as="image" href="assets/cards/tea.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <button class="sound-toggle muted" id="soundToggle" type="button" aria-label="Включить музыку" title="Включить или выключить музыку">♫</button>
+  <audio id="musicTrack" src="assets/audio/serdtse-mamy-full.mp3" preload="metadata" loop></audio>
+  <div class="snowfall" aria-hidden="true"></div>
+  <section class="scene active" id="envelopeScene" aria-label="Открытка в конверте">
+    <div class="envelope-scene">
+      <div class="letter-label">Моей любимой маме…</div>
+      <button class="envelope" id="envelope" type="button" aria-label="Открыть письмо маме">
+        <span class="env-back" aria-hidden="true"></span>
+        <span class="env-folds" aria-hidden="true"></span>
+        <span class="env-front" aria-hidden="true"></span>
+        <span class="env-flap" aria-hidden="true"></span>
+        <span class="wax-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 34c4-8 8-15 19-20M19 27c-4-1-7-4-8-7 4 0 7 2 9 5m2-5c-1-4 0-7 3-10 2 3 2 7 0 10m1 4c4-3 8-3 11-1-2 4-6 5-10 4m-5 5c-4 0-7 2-9 5 4 2 8 1 11-2"/></svg></span>
+      </button>
+      <p class="envelope-note">Прикоснись, чтобы открыть</p>
+    </div>
+  </section>
+
+  <section class="scene" id="frostScene" aria-label="Сотри иней и открой фотографию">
+    <div class="frost-wrap">
+      <div class="frost-photo"><img class="under-frost" src="assets/photos/frost-memory.jpg" alt="Марина отдыхает на пляже, на спине выложено сердечко из камешков"><canvas id="frostCanvas" aria-label="Проведи пальцем по инею"></canvas></div>
+      <div class="frost-intro"><p>Есть вещи, за которые мы так и не сказали тебе спасибо.<br>Ты делала для нас это годами, а мы даже не замечали.</p><span class="frost-hint">Проведи пальцем по стеклу</span></div>
+      <button class="skip-frost" id="frostAction" type="button">Пропустить иней</button>
+    </div>
+  </section>
+
+  <section class="scene" id="storyScene" aria-label="Воспоминания о детстве">
+    <div class="story-shell">
+      <div class="story-top"><span class="chapter">Наши воспоминания</span><span class="page-count" id="pageCount">1 / 9</span></div>
+      <div class="story-page" id="storyPage"><img id="storyImage" src="assets/cards/tea.webp" alt=""><p class="story-caption" id="storyCaption" hidden></p><div class="effect-layer" id="effectLayer" aria-hidden="true"></div></div>
+      <div class="story-controls"><button class="arrow prev" id="prevBtn" aria-label="Предыдущая открытка" type="button">‹</button><span class="story-hint">Листай <b aria-hidden="true">♥</b></span><button class="arrow next" id="nextBtn" aria-label="Следующая открытка" type="button">›</button></div>
+    </div>
+  </section>
+
+  <section class="scene snowflake-scene" id="snowflakeScene" aria-label="Марина в костюме снежинки">
+    <div class="snowflake-photo-card"><figure class="photo-frame"><img src="assets/photos/marina-snowflake.webp" alt="Марина в детстве в костюме снежинки"></figure><p class="handwritten">А вот и та самая снежинка…</p><button class="paper-button" id="snowflakeNext" type="button">Дальше <span>›</span></button></div>
+  </section>
+
+  <section class="scene" id="albumScene" aria-label="Семейный фотоальбом">
+    <div class="album-book">
+      <header class="album-heading"><span class="eyebrow">СТРАНИЦЫ НАШЕЙ ЖИЗНИ</span><h2>Из семейного альбома</h2></header>
+      <figure class="photo-frame album-photo" id="albumFrame"><img id="albumImage" src="assets/photos/marina-child-portrait.webp" alt="Детский портрет Марины"><figcaption id="albumCaption">Когда я была совсем маленькой…</figcaption></figure>
+      <div class="album-bottom"><span class="album-progress" id="albumProgress">1 / 4</span><button class="paper-button" id="albumNext" type="button">Дальше <span>›</span></button></div>
+    </div>
+  </section>
+
+  <section class="scene" id="familyScene" aria-label="Семейное послание от Марины и Олега">
+    <div class="family-card"><img src="assets/photos/family-message.webp" alt="Семейная открытка с детскими фотографиями мамы, Олега и Марины"><button class="paper-button" id="familyNext" type="button">Дальше <span>›</span></button></div>
+  </section>
+
+  <section class="scene" id="finalScene" aria-label="Поздравление с Днём матери">
+    <div class="final-layout">
+      <div class="final-letter"><div class="final-photo-wrap"><img src="assets/photos/final-night.jpg" alt="Марина с мамой сидят в беседке"><div class="heart-burst" id="heartBurst" aria-hidden="true"></div></div><p class="final-message"><strong>С ДНЁМ МАМЫ, МАМОЧКА!</strong><em>От меня)))</em></p><button class="hug-button" id="hugButton" type="button">Забрать сердечки!</button><p class="hug-caption" id="hugCaption" aria-live="polite"></p><button class="replay" id="replay" type="button">Посмотреть историю ещё раз</button></div>
+    </div>
+  </section>
+  <footer class="signature">neiro.way</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
