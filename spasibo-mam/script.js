@@ -4,21 +4,21 @@
   const music = $('musicTrack');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = [
-    {src:'assets/cards/tea.webp',alt:'Чай с малиновым вареньем, горчичники и шерстяные носки',effect:'steam'},
-    {src:'assets/cards/mittens.webp',alt:'Варежки на резинке',effect:'snow'},
-    {src:'assets/cards/hat.webp',alt:'Шапка, которую мама просила надевать',effect:'snow'},
-    {src:'assets/cards/boots.webp',alt:'Промокшие сапоги, которые мама сушила на батарее',effect:'glow'},
-    {src:'assets/cards/mandarins.webp',alt:'Мандарины и конфеты к Новому году',effect:'shine'},
-    {src:'assets/cards/scarf.webp',alt:'Шарф, из-под которого видны только глаза',effect:'snow'},
-    {src:'assets/cards/gloves.webp',alt:'Мамины перчатки',effect:'heart'},
-    {src:'assets/cards/snowflake-card.webp',alt:'Костюм снежинки, который мама шила по вечерам',effect:'shine'},
-    {src:'assets/cards/gift.webp',alt:'Новогодний подарок под ёлкой',effect:'shine'}
+    {src:'assets/optimized/tea.jpg',alt:'Чай с малиновым вареньем, горчичники и шерстяные носки',effect:'steam'},
+    {src:'assets/optimized/mittens.jpg',alt:'Варежки на резинке',effect:'snow'},
+    {src:'assets/optimized/hat.jpg',alt:'Шапка, которую мама просила надевать',effect:'snow'},
+    {src:'assets/optimized/boots.jpg',alt:'Промокшие сапоги, которые мама сушила на батарее',effect:'glow'},
+    {src:'assets/optimized/mandarins.jpg',alt:'Мандарины и конфеты к Новому году',effect:'shine'},
+    {src:'assets/optimized/scarf.jpg',alt:'Шарф, из-под которого видны только глаза',effect:'snow'},
+    {src:'assets/optimized/gloves.jpg',alt:'Мамины перчатки',effect:'heart'},
+    {src:'assets/optimized/snowflake-card.jpg',alt:'Костюм снежинки, который мама шила по вечерам',effect:'shine'},
+    {src:'assets/optimized/gift.jpg',alt:'Новогодний подарок под ёлкой',effect:'shine'}
   ];
   const album = [
-    ['assets/photos/marina-child-portrait.webp','Когда я была совсем маленькой…','Детский портрет Марины'],
-    ['assets/photos/mom-lap-red-car.png','Ты всегда была рядом','Марина с мамой у красной машины'],
-    ['assets/photos/marina-mom-outdoors.webp','Прошло столько лет…','Марина с мамой вместе на прогулке'],
-    ['assets/photos/marina-mom-hug.webp','А рядом с тобой я всё та же маленькая девочка','Марина сидит у мамы на коленях дома']
+    ['assets/optimized/marina-child-portrait.webp','Когда я была совсем маленькой…','Детский портрет Марины'],
+    ['assets/optimized/mom-lap-red-car.jpg','Ты всегда была рядом','Марина с мамой у красной машины'],
+    ['assets/optimized/marina-mom-outdoors.jpg','Прошло столько лет…','Марина с мамой вместе на прогулке'],
+    ['assets/optimized/marina-mom-hug.webp','А рядом с тобой я всё та же маленькая девочка','Марина сидит у мамы на коленях дома']
   ];
   let sceneIndex=0, soundOn=false, frostDone=false, drawing=false, frostSamples=0, frostAdvanceBusy=false;
   let storyIndex=0, albumIndex=0, storyBusy=false, albumBusy=false, sceneBusy=false, pointerStart=null;
@@ -43,7 +43,7 @@
     element.classList.remove(className);
     await fadeIn;
   }
-  function showScene(index){scenes.forEach((scene,n)=>scene.classList.toggle('active',n===index));sceneIndex=index;}
+  function showScene(index){scenes[index].querySelectorAll('img[data-src]').forEach(image=>{image.src=image.dataset.src;image.removeAttribute('data-src');});scenes.forEach((scene,n)=>scene.classList.toggle('active',n===index));sceneIndex=index;}
   function setSound(on,restart=false){soundOn=on;const button=$('soundToggle');button.classList.toggle('muted',!on);button.setAttribute('aria-label',on?'Выключить музыку':'Включить музыку');if(on){if(restart)music.currentTime=0;music.play().catch(()=>{});}else music.pause();}
   $('soundToggle').addEventListener('click',()=>setSound(!soundOn));
   $('envelope').addEventListener('click',async()=>{
@@ -91,6 +91,6 @@
   $('familyNext').addEventListener('click',()=>showScene(6));
   $('hugButton').addEventListener('click',()=>{const box=$('heartBurst');box.replaceChildren();for(let i=0;i<16;i++){const heart=document.createElement('span');heart.className='heart';heart.textContent='♥';heart.style.left=`${5+Math.random()*90}%`;heart.style.top=`${35+Math.random()*58}%`;heart.style.animationDelay=`${Math.random()*.55}s`;box.append(heart)}$('hugCaption').textContent='Крепко-крепко обнимаю';$('finalScene').classList.remove('glow-screen');void $('finalScene').offsetWidth;$('finalScene').classList.add('glow-screen')});
   $('replay').addEventListener('click',()=>{storyBusy=false;albumBusy=false;sceneBusy=false;frostAdvanceBusy=false;frostDone=false;drawing=false;pointerStart=null;frostSamples=0;storyIndex=0;albumIndex=0;if(soundOn)setSound(true,true);canvas.hidden=false;canvas.style.opacity='1';canvas.style.pointerEvents='auto';$('frostAction').disabled=false;$('frostAction').textContent='Пропустить иней';$('frostAction').classList.remove('ready');document.querySelector('.frost-intro').classList.remove('revealed');$('envelope').classList.remove('open');showScene(0);});
-  [...cards.map(card=>card.src),...album.map(item=>item[0])].forEach(src=>{const image=new Image();image.src=src;image.decode?.().catch(()=>{});});
+
   window.addEventListener('resize',()=>{if(sceneIndex===1&&!frostDone)paintFrost()});
 })();

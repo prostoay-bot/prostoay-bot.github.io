@@ -17,13 +17,13 @@
   <meta name="twitter:description" content="">
   <meta name="twitter:image" content="https://prostoay-bot.github.io/spasibo-mam/assets/share-preview.png">
   <title>С днём мамы</title>
-  <link rel="preload" as="image" href="assets/cards/tea.webp">
-  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet" href="styles.css?v=20261203-light">
 </head>
 <body>
 <main class="stage" id="stage">
   <button class="sound-toggle muted" id="soundToggle" type="button" aria-label="Включить музыку" title="Включить или выключить музыку">♫</button>
-  <audio id="musicTrack" src="assets/audio/serdtse-mamy-full.mp3" preload="auto" loop playsinline></audio>
+  <audio id="musicTrack" src="assets/audio/serdtse-mamy-full.mp3" preload="none" loop playsinline></audio>
   <div class="snowfall" aria-hidden="true"></div>
   <section class="scene active" id="envelopeScene" aria-label="Открытка в конверте">
     <div class="envelope-scene">
@@ -41,7 +41,7 @@
 
   <section class="scene" id="frostScene" aria-label="Сотри иней и открой фотографию">
     <div class="frost-wrap">
-      <div class="frost-photo"><img class="under-frost" src="assets/photos/frost-memory.jpg" alt="Марина отдыхает на пляже, на спине выложено сердечко из камешков"><canvas id="frostCanvas" aria-label="Проведи пальцем по инею"></canvas></div>
+      <div class="frost-photo"><img class="under-frost" data-src="assets/optimized/frost-memory.jpg" alt="Марина отдыхает на пляже, на спине выложено сердечко из камешков" decoding="async"><canvas id="frostCanvas" aria-label="Проведи пальцем по инею"></canvas></div>
       <div class="frost-intro"><p>Есть вещи, за которые мы так и не сказали тебе спасибо.<br>Ты делала для нас это годами, а мы даже не замечали.</p><span class="frost-hint">Проведи пальцем по стеклу</span></div>
       <button class="skip-frost" id="frostAction" type="button">Пропустить иней</button>
     </div>
@@ -50,34 +50,34 @@
   <section class="scene" id="storyScene" aria-label="Воспоминания о детстве">
     <div class="story-shell">
       <div class="story-top"><span class="chapter">Наши воспоминания</span><span class="page-count" id="pageCount">1 / 9</span></div>
-      <div class="story-page" id="storyPage"><img id="storyImage" src="assets/cards/tea.webp" alt=""><p class="story-caption" id="storyCaption" hidden></p><div class="effect-layer" id="effectLayer" aria-hidden="true"></div></div>
+      <div class="story-page" id="storyPage"><img id="storyImage" data-src="assets/optimized/tea.jpg" alt="" decoding="async"><p class="story-caption" id="storyCaption" hidden></p><div class="effect-layer" id="effectLayer" aria-hidden="true"></div></div>
       <div class="story-controls"><button class="arrow prev" id="prevBtn" aria-label="Предыдущая открытка" type="button">‹</button><span class="story-hint">Листай <b aria-hidden="true">♥</b></span><button class="arrow next" id="nextBtn" aria-label="Следующая открытка" type="button">›</button></div>
     </div>
   </section>
 
   <section class="scene snowflake-scene" id="snowflakeScene" aria-label="Марина в костюме снежинки">
-    <div class="snowflake-photo-card"><figure class="photo-frame"><img src="assets/photos/marina-snowflake.webp" alt="Марина в детстве в костюме снежинки"></figure><p class="handwritten">А вот и та самая снежинка…</p><button class="paper-button" id="snowflakeNext" type="button">Дальше <span>›</span></button></div>
+    <div class="snowflake-photo-card"><figure class="photo-frame"><img data-src="assets/optimized/marina-snowflake.jpg" alt="Марина в детстве в костюме снежинки" decoding="async"></figure><p class="handwritten">А вот и та самая снежинка…</p><button class="paper-button" id="snowflakeNext" type="button">Дальше <span>›</span></button></div>
   </section>
 
   <section class="scene" id="albumScene" aria-label="Семейный фотоальбом">
     <div class="album-book">
       <header class="album-heading"><span class="eyebrow">СТРАНИЦЫ НАШЕЙ ЖИЗНИ</span><h2>Из семейного альбома</h2></header>
-      <figure class="photo-frame album-photo" id="albumFrame"><img id="albumImage" src="assets/photos/marina-child-portrait.webp" alt="Детский портрет Марины"><figcaption id="albumCaption">Когда я была совсем маленькой…</figcaption></figure>
+      <figure class="photo-frame album-photo" id="albumFrame"><img id="albumImage" data-src="assets/optimized/marina-child-portrait.webp" alt="Детский портрет Марины" decoding="async"><figcaption id="albumCaption">Когда я была совсем маленькой…</figcaption></figure>
       <div class="album-bottom"><span class="album-progress" id="albumProgress">1 / 4</span><button class="paper-button" id="albumNext" type="button">Дальше <span>›</span></button></div>
     </div>
   </section>
 
   <section class="scene" id="familyScene" aria-label="Семейное послание от Марины и Олега">
-    <div class="family-card"><img src="assets/photos/family-message.webp" alt="Семейная открытка с детскими фотографиями мамы, Олега и Марины"><button class="paper-button" id="familyNext" type="button">Дальше <span>›</span></button></div>
+    <div class="family-card"><img data-src="assets/optimized/family-message.jpg" alt="Семейная открытка с детскими фотографиями мамы, Олега и Марины" decoding="async"><button class="paper-button" id="familyNext" type="button">Дальше <span>›</span></button></div>
   </section>
 
   <section class="scene" id="finalScene" aria-label="Поздравление с Днём матери">
     <div class="final-layout">
-      <div class="final-letter"><div class="final-photo-wrap"><img src="assets/photos/final-night.jpg" alt="Марина с мамой сидят в беседке"><div class="heart-burst" id="heartBurst" aria-hidden="true"></div></div><p class="final-message"><strong>С ДНЁМ МАМЫ, МАМОЧКА!</strong><em>От меня)))</em></p><button class="hug-button" id="hugButton" type="button">Забрать сердечки!</button><p class="hug-caption" id="hugCaption" aria-live="polite"></p><button class="replay" id="replay" type="button">Посмотреть историю ещё раз</button></div>
+      <div class="final-letter"><div class="final-photo-wrap"><img data-src="assets/optimized/final-night.jpg" alt="Марина с мамой сидят в беседке" decoding="async"><div class="heart-burst" id="heartBurst" aria-hidden="true"></div></div><p class="final-message"><strong>С ДНЁМ МАМЫ, МАМОЧКА!</strong><em>От меня)))</em></p><button class="hug-button" id="hugButton" type="button">Забрать сердечки!</button><p class="hug-caption" id="hugCaption" aria-live="polite"></p><button class="replay" id="replay" type="button">Посмотреть историю ещё раз</button></div>
     </div>
   </section>
   <footer class="signature">neiro.way</footer>
 </main>
-<script src="script.js"></script>
+<script src="script.js?v=20261203-light"></script>
 </body>
 </html>
